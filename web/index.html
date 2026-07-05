@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="body">
+    <div id="canvas-container"></div>
+    <div class="camInfo">
+      <h1 id="cam-name">loading...</h1>
+      <div id="bar" class="loadingBar"></div>
+    </div>
+
+    <script type="text/javascript" src="jsmpeg.min.js"></script>
+    <script type="text/javascript">
+      // fetch data and setup cam streams
+      fetch("config.json")
+        .then((response) => response.json())
+        .then((data) => {
+          const { cams, changeInterval = 1000 } = data;
+          if (!cams || cams.length === 0) {
+            return;
+          }
+
+          // grab elements
+          const container = document.getElementById("canvas-container");
+          const title = document.getElementById("cam-name");
+          const bar = document.getElementById("bar");
+
+          // make canvas elements
+          cams.forEach(({ name }, index) => {
+            const canvas = document.createElement("canvas");
+            canvas.id = `canvas${index}`;
+            canvas.className = `stream ${name}`;
+            cams[index].canvas = canvas;
+
+            container.append(canvas);
+          });
+
+          // create streams
+          cams.forEach(({ port, canvas }) => {
+            new JSMpeg.Player(`ws://localhost:${port}`, {
+              canvas: canvas, // Canvas should be a canvas DOM element
+            });
+          });
+
+          // setup active stream
+          let activeCamIndex = 0;
+          const setCamAsActive = (activeIndex) => {
+            activeCamIndex = activeIndex;
+            cams.forEach((cam, index) => {
+              if (index === activeIndex) {
+                title.innerText = cam.name;
+                cam.canvas.classList.add("show");
+              } else {
+                cam.canvas.classList.remove("show");
+              }
+            });
+
+            requestAnimationFrame(() => {
+              bar.classList.add("loading");
+            });
+          };
+
+          setCamAsActive(activeCamIndex);
+
+          setInterval(() => {
+            let nextIndex = activeCamIndex + 1;
+            if (nextIndex >= cams.length) {
+              nextIndex = 0;
+            }
+            bar.classList.remove("loading");
+            setCamAsActive(nextIndex);
+          }, changeInterval);
+        });
+
+      // try to keep screens awake
+      console.log("requesting wake lock");
+      navigator.wakeLock.request();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "birdcam",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "server": "live-server --port=5500 --no-browser",
+    "stream": "node index.js",
+    "start": "concurrently \"npm run server\" \"npm run stream\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "live-server": "^1.2.2",
+    "ngrok": "^5.0.0-beta.2",
+    "node-rtsp-stream": "^0.0.9"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

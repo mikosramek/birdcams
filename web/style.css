@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  overflow: clip;
+  background: #000;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+#canvas-container {
+  position: relative;
+  height: 90vh;
+  width: 100vw;
+}
+
+.stream {
+  /* width: calc(50% - 10px); */
+  /* min-width: 600px; */
+  /* flex-grow: 1; */
+  /* flex: 1; */
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: none;
+}
+
+.stream.show {
+  display: block;
+}
+
+.camInfo {
+  position: relative;
+  height: 10vh;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+#cam-name {
+  color: #fff;
+  margin: 0;
+}
+
+.loadingBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  width: 100%;
+  background: #444;
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+}
+
+.loading {
+  transition: transform 5s linear;
+  transform: scaleX(1);
+}
