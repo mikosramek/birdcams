@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body id="body">
+    <button id="cycle">♼</button>
     <div class="camInfo">
       <h1 id="cam-name">loading...</h1>
       <div id="bar" class="loadingBar"></div>
@@ -19,6 +20,7 @@
       fetch("config.json")
         .then((response) => response.json())
         .then((data) => {
+          let swapInterval;
           const { cams, changeInterval = 1000 } = data;
           if (!cams || cams.length === 0) {
             return;
@@ -28,6 +30,7 @@
           const container = document.getElementById("canvas-container");
           const title = document.getElementById("cam-name");
           const bar = document.getElementById("bar");
+          const cycleButton = document.getElementById("cycle");
 
           // make canvas elements
           cams.forEach(({ name }, index) => {
@@ -35,6 +38,15 @@
             canvas.id = `canvas${index}`;
             canvas.className = `stream ${name}`;
             cams[index].canvas = canvas;
+
+            canvas.addEventListener("click", () => {
+              setCamAsActive(index);
+              if (swapInterval !== null) {
+                clearInterval(swapInterval);
+              }
+              cycleButton.style.display = "flex";
+              bar.style.display = "none";
+            });
 
             container.append(canvas);
           });
@@ -66,14 +78,20 @@
 
           setCamAsActive(activeCamIndex);
 
-          setInterval(() => {
-            let nextIndex = activeCamIndex + 1;
-            if (nextIndex >= cams.length) {
-              nextIndex = 0;
-            }
-            bar.classList.remove("loading");
-            setCamAsActive(nextIndex);
-          }, changeInterval);
+          const activateSwap = () => {
+            cycleButton.style.display = "none";
+            bar.style.display = "block";
+            swapInterval = setInterval(() => {
+              let nextIndex = activeCamIndex + 1;
+              if (nextIndex >= cams.length) {
+                nextIndex = 0;
+              }
+              bar.classList.remove("loading");
+              setCamAsActive(nextIndex);
+            }, changeInterval);
+          };
+          activateSwap();
+          cycleButton.addEventListener("click", activateSwap);
         });
 
       // try to keep screens awake
