@@ -7,10 +7,10 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body id="body">
-    <div id="canvas-container"></div>
     <div class="camInfo">
       <h1 id="cam-name">loading...</h1>
       <div id="bar" class="loadingBar"></div>
+      <div id="canvas-container"></div>
     </div>
 
     <script type="text/javascript" src="jsmpeg.min.js"></script>
@@ -53,15 +53,15 @@
             cams.forEach((cam, index) => {
               if (index === activeIndex) {
                 title.innerText = cam.name;
-                cam.canvas.classList.add("show");
+                cam.canvas.classList.add("active");
               } else {
-                cam.canvas.classList.remove("show");
+                cam.canvas.classList.remove("active");
               }
             });
 
-            requestAnimationFrame(() => {
+            setTimeout(() => {
               bar.classList.add("loading");
-            });
+            }, 10);
           };
 
           setCamAsActive(activeCamIndex);
