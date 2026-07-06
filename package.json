@@ -7,7 +7,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "server": "live-server --port=5500 --no-browser",
     "stream": "node index.js",
-    "start": "concurrently \"npm run server\" \"npm run stream\""
+    "start": "concurrently \"npm run server\" \"npm run stream\" \"chromium-browser --start-fullscreen http://localhost:5500/web\""
   },
   "keywords": [],
   "author": "",
